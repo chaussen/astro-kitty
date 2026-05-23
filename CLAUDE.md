@@ -1,5 +1,9 @@
 # Astro Kitty — Project Guide for Claude Code
 
+## Working conventions
+
+- **Branch**: Always commit and push directly to `main`. Never create feature branches.
+
 ## What this is
 
 A self-contained, mobile-first casual game: a kitty platform shooter with endless procedural levels and rotating bosses. Originally developed as a single HTML file (`astro_kitty.html`), now being transformed into a modular plugin-style architecture so new bosses, enemies, pickups, and attack patterns can be added without touching core engine code.
