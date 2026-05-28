@@ -9,8 +9,12 @@ export function makePlatform(y, W) {
 function spawnRandomEnemy(platform) {
   const rat = Enemies.get('rat');
   const bat = Enemies.get('bat');
+  const eyebot = Enemies.get('eyebot');
   if (!rat || !bat) return null;
-  return Math.random() < 0.55 ? rat.spawn(platform) : bat.spawn(platform);
+  const roll = Math.random();
+  if (roll < 0.40) return rat.spawn(platform);
+  if (roll < 0.75) return bat.spawn(platform);
+  return eyebot ? eyebot.spawn(platform) : rat.spawn(platform);
 }
 
 export function initPlatforms(world) {
@@ -59,5 +63,5 @@ export function extendPlatforms(world) {
     addedDown++;
   }
 
-  world.platforms = world.platforms.filter(p => p.ground || p.y < world.cameraY + H * 5);
+  world.platforms = world.platforms.filter(p => p.ground || p.y < world.cameraY * 5);
 }
